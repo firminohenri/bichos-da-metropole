@@ -21,17 +21,17 @@
 <body class="dashboard-page avistamento-page" onload="validarSessao(), carregarEspecies()">
     <div class="dashboard-shell">
         <aside class="dashboard-sidebar">
-            <a class="dashboard-brand" href="./dashboard.html" aria-label="Bichos da Metrópole - Dashboard">
+            <a class="dashboard-brand" href="./painel.html" aria-label="Bichos da Metrópole - Dashboard">
                 <img src="../assets/assets-home/Bichos da Metrópole em Pixel Art 1.png" alt="Bichos da Metrópole">
             </a>
 
             <nav class="dashboard-nav" aria-label="Navegação principal">
-                <a class="dashboard-nav-item" href="./dashboard.html">Dashboard</a>
-                <a class="dashboard-nav-item" href="./cards.html">Meu Bestiário</a>
-                <a class="dashboard-nav-item" href="./mural.html">Histórico</a>
+                <a class="dashboard-nav-item" href="./painel.html">Dashboard</a>
+                <a class="dashboard-nav-item" href="./bestiario.html">Meu Bestiário</a>
+                <a class="dashboard-nav-item" href="./historico.html">Histórico</a>
             </nav>
 
-            <a class="dashboard-action active-action" href="./edicao-aviso.html"><span>Registrar avistamento</span></a>
+            <a class="dashboard-action active-action" href="./novo-avistamento.html"><span>Registrar avistamento</span></a>
 
             <span id="b_usuario" class="usuario-invisivel" aria-hidden="true">usuário</span>
         </aside>
@@ -123,7 +123,7 @@
             }).then(function (response) {
                 if (response.ok) {
                     window.alert('Avistamento registrado com sucesso!');
-                    window.location = './mural.html';
+                    window.location = './historico.html';
                 } else {
                     response.text().then(function (texto) {
                         window.alert(texto);

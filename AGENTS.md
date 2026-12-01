@@ -45,7 +45,7 @@ src/
     script-tabelas.sql     # DDL das tabelas: empresa, usuario, aviso, aquario, medida
 public/                    # front-end estático servido pelo express.static
   index.html, login.html, cadastro.html, simulador.html
-  dashboard/               # páginas do painel: dashboard.html, cards.html, mural.html, edicao-aviso.html
+  dashboard/               # páginas do painel: painel.html, bestiario.html, historico.html, novo-avistamento.html
   css/                     # estilo.css, dashboards.css
   js/                      # sessao.js (validarSessão/limparSessão/loading), alerta.js
   assets/                  # imagens, ícones e gifs
