@@ -111,23 +111,27 @@
                     <div class="campo">
                         <label class="login-label" for="nome_input">Nome</label>
                         <input id="nome_input" class="login-input" type="text" placeholder="Digite seu nome aqui">
+                        <div id="erro_nome" class="campo-erro"></div>
                     </div>
 
                     <div class="campo">
                         <label class="login-label" for="email_input">Email</label>
                         <input id="email_input" class="login-input" type="text" placeholder="Digite seu email aqui">
+                        <div id="erro_email" class="campo-erro"></div>
                     </div>
 
                     <div class="campo">
                         <label class="login-label" for="senha_input">Senha</label>
                         <input id="senha_input" class="login-input" type="password"
                             placeholder="Digite sua senha aqui">
+                        <div id="erro_senha" class="campo-erro"></div>
                     </div>
 
                     <div class="campo">
                         <label class="login-label" for="confirmacao_senha_input">Confirmação da senha</label>
                         <input id="confirmacao_senha_input" class="login-input" type="password"
                             placeholder="Digite sua senha aqui">
+                        <div id="erro_confirmacao" class="campo-erro"></div>
                     </div>
 
                     <button class="btn-login" type="button" onclick="cadastrar()">Cadastrar</button>
@@ -176,36 +180,41 @@
 </html>
 
 <script>
+      function limparErrosCampos() {
+        erro_nome.innerHTML = "";
+        erro_email.innerHTML = "";
+        erro_senha.innerHTML = "";
+        erro_confirmacao.innerHTML = "";
+      }
+
+      function mostrarErroCampo(campoErro, mensagem) {
+        limparErrosCampos();
+        cardErro.style.display = "none";
+        campoErro.innerHTML = mensagem;
+        finalizarAguardar();
+      }
+
       function cadastrar() {
         aguardar();
 
-        //Recupere o valor da nova input pelo nome do id
         let nomeVar = nome_input.value;
         let emailVar = email_input.value;
         let senhaVar = senha_input.value;
         let confirmacaoSenhaVar = confirmacao_senha_input.value;
 
-        // Verificando se há algum campo em branco separadamente
+        limparErrosCampos();
+        cardErro.style.display = "none";
+
         if (nomeVar == "") {
-          cardErro.style.display = "block";
-          mensagem_erro.innerHTML = "O nome não pode estar em branco.";
-          finalizarAguardar();
+          mostrarErroCampo(erro_nome, "O nome não pode estar em branco.");
         } else if (emailVar == "") {
-          cardErro.style.display = "block";
-          mensagem_erro.innerHTML = "O email não pode estar em branco.";
-          finalizarAguardar();
-        } else if (senhaVar == "") {
-          cardErro.style.display = "block";
-          mensagem_erro.innerHTML = "A senha não pode estar em branco.";
-          finalizarAguardar();
-        } else if (confirmacaoSenhaVar == "") {
-          cardErro.style.display = "block";
-          mensagem_erro.innerHTML = "A confirmação de senha não pode estar em branco.";
-          finalizarAguardar();
+          mostrarErroCampo(erro_email, "O email não pode estar em branco.");
         } else if (!emailVar.includes("@") || !emailVar.includes(".com") || emailVar.indexOf("@") > emailVar.indexOf(".com")) {
-          cardErro.style.display = "block";
-          mensagem_erro.innerHTML = "O email precisa conter @ e .com, com o @ vindo antes do .com.";
-          finalizarAguardar();
+          mostrarErroCampo(erro_email, "O email precisa conter @ e .com, com o @ vindo antes do .com.");
+        } else if (senhaVar == "") {
+          mostrarErroCampo(erro_senha, "A senha não pode estar em branco.");
+        } else if (confirmacaoSenhaVar == "") {
+          mostrarErroCampo(erro_confirmacao, "A confirmação de senha não pode estar em branco.");
         } else {
           setInterval(sumirMensagem, 5000);
 
@@ -242,15 +251,10 @@
           let senhaValida = senhaVar.length >= 6 && possuiMaiuscula && possuiMinuscula && possuiNumero && possuiEspecial;
 
           if (senhaVar !== confirmacaoSenhaVar) {
-            cardErro.style.display = "block";
-            mensagem_erro.innerHTML = "A senha e a confirmação de senha precisam ser iguais.";
-            finalizarAguardar();
+            mostrarErroCampo(erro_confirmacao, "A senha e a confirmação de senha precisam ser iguais.");
           } else if (!senhaValida) {
-            cardErro.style.display = "block";
-            mensagem_erro.innerHTML = "A senha precisa ter no mínimo 6 caracteres, uma letra maiúscula, uma letra minúscula, um número e um caractere especial.";
-            finalizarAguardar();
+            mostrarErroCampo(erro_senha, "A senha precisa ter no mínimo 6 caracteres, uma letra maiúscula, uma letra minúscula, um número e um caractere especial.");
           } else {
-            // Enviando o valor da nova input
             fetch("/usuarios/cadastrar", {
               method: "POST",
               headers: {
@@ -267,9 +271,7 @@
 
                 if (resposta.ok) {
                   cardErro.style.display = "block";
-
-                  mensagem_erro.innerHTML =
-                    "Cadastro realizado com sucesso! Redirecionando para tela de Login...";
+                  mensagem_erro.innerHTML = "Cadastro realizado com sucesso! Redirecionando para tela de Login...";
 
                   setTimeout(function () {
                     window.location = "login.html";

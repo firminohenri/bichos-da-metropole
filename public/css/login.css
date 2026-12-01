@@ -211,6 +211,14 @@
   margin-top: 1rem;
 }
 
+.campo-erro {
+  min-height: 1.05rem;
+  margin-top: 0.35rem;
+  color: #ff9d9d;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
 /* ========== Responsivo ========== */
 
 /* Telas baixas (notebooks): compacta antes de surgir scroll */

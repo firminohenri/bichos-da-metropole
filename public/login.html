@@ -111,12 +111,14 @@
                     <div class="campo">
                         <label class="login-label" for="email_input">Email</label>
                         <input id="email_input" class="login-input" type="text" placeholder="Digite seu email aqui">
+                        <div id="erro_email" class="campo-erro"></div>
                     </div>
 
                     <div class="campo">
                         <label class="login-label" for="senha_input">Senha</label>
                         <input id="senha_input" class="login-input" type="password"
                             placeholder="Digite sua senha aqui">
+                        <div id="erro_senha" class="campo-erro"></div>
                     </div>
 
                     <button id="btn_entrar" class="btn-login" type="button" onclick="entrar()">Entrar</button>
@@ -167,6 +169,18 @@
 
     let tentativasLogin = 0;
 
+    function limparErrosCampos() {
+        erro_email.innerHTML = "";
+        erro_senha.innerHTML = "";
+    }
+
+    function mostrarErroCampo(campoErro, mensagem) {
+        limparErrosCampos();
+        cardErro.style.display = "none";
+        campoErro.innerHTML = mensagem;
+        finalizarAguardar();
+    }
+
     function entrar() {
         aguardar();
 
@@ -175,21 +189,36 @@
         let btnEntrar = document.getElementById("btn_entrar");
         let podeEntrar = true;
 
-        if (emailVar == "" || senhaVar == "") {
+        limparErrosCampos();
+        cardErro.style.display = "none";
+
+        if (emailVar == "") {
             tentativasLogin++;
             let tentativasRestantes = 3 - tentativasLogin;
             if (tentativasRestantes < 0) {
                 tentativasRestantes = 0;
             }
 
-            cardErro.style.display = "block";
-            mensagem_erro.innerHTML = `Preencha email e senha antes de tentar entrar. Tentativas restantes: ${tentativasRestantes}`;
-
-            finalizarAguardar();
+            mostrarErroCampo(erro_email, `Preencha o email antes de tentar entrar. Tentativas restantes: ${tentativasRestantes}`);
 
             if (tentativasLogin >= 3) {
                 btnEntrar.disabled = true;
-                mensagem_erro.innerHTML = "Você atingiu o limite de 3 tentativas. Recarregue a página para tentar novamente.";
+                erro_email.innerHTML = "Você atingiu o limite de 3 tentativas. Recarregue a página para tentar novamente.";
+            }
+
+            podeEntrar = false;
+        } else if (senhaVar == "") {
+            tentativasLogin++;
+            let tentativasRestantes = 3 - tentativasLogin;
+            if (tentativasRestantes < 0) {
+                tentativasRestantes = 0;
+            }
+
+            mostrarErroCampo(erro_senha, `Preencha a senha antes de tentar entrar. Tentativas restantes: ${tentativasRestantes}`);
+
+            if (tentativasLogin >= 3) {
+                btnEntrar.disabled = true;
+                erro_senha.innerHTML = "Você atingiu o limite de 3 tentativas. Recarregue a página para tentar novamente.";
             }
 
             podeEntrar = false;
@@ -227,7 +256,7 @@
 
                         setTimeout(function () {
                             window.location = "./dashboard/dashboard.html";
-                        }, 1000); // apenas para exibir o loading
+                        }, 1000);
 
                     });
 
@@ -247,12 +276,13 @@
 
                         if (tentativasLogin >= 3) {
                             btnEntrar.disabled = true;
-                            finalizarAguardar("Você atingiu o limite de 3 tentativas. Recarregue a página para tentar novamente.");
+                            mostrarErroCampo(erro_email, "Você atingiu o limite de 3 tentativas. Recarregue a página para tentar novamente.");
                         } else {
-                            finalizarAguardar(`${texto} Tentativas restantes: ${tentativasRestantes}`);
+                            mostrarErroCampo(erro_email, `${texto} Tentativas restantes: ${tentativasRestantes}`);
                         }
                     });
                 }
+
             }).catch(function (erro) {
                 console.log(erro);
             })
