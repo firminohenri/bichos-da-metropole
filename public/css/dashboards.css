@@ -629,7 +629,7 @@ canvas {
   flex: 1;
   flex: 1 1 40rem;
   min-width: 0;
-  padding: 1.375rem 1.75rem 1.75rem;
+  padding: 1.125rem 1.5rem 1.25rem;
   background: transparent;
   box-sizing: border-box;
   overflow-x: hidden;
@@ -942,27 +942,27 @@ canvas {
 }
 
 .bestiario-page .bestiario-progress {
-  margin-bottom: 1.125rem;
+  margin-bottom: 0.75rem;
 }
 
 .bestiario-page .search-section {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 1.125rem;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
 .bestiario-page .search-field input {
   width: 100%;
   box-sizing: border-box;
-  height: 3rem;
+  height: 2.5rem;
   text-align: left;
   background: #090909;
   border: 1px solid rgba(46, 240, 183, 0.14);
   color: #f5f5f5;
-  padding: 0 0.875rem;
+  padding: 0 0.75rem;
   font-family: 'Exo 2', sans-serif;
-  font-size: 1.125rem;
+  font-size: 0.95rem;
 }
 
 .bestiario-page .search-field input::placeholder {
@@ -972,14 +972,14 @@ canvas {
 .bestiario-page .tabs-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.75rem;
   justify-content: space-between;
 }
 
 .bestiario-page .tab-filter {
   flex: 1 1 0;
   min-width: 0;
-  height: 2.75rem;
+  height: 2.25rem;
   border: 0;
   background: #121212;
   background-image: linear-gradient(90deg, #1EFEAA 0%, #1EFEAA 100%);
@@ -988,9 +988,9 @@ canvas {
   background-position: left center;
   color: #dcdcdc;
   font-family: 'Exo 2', sans-serif;
-  font-size: 1.125rem;
+  font-size: 0.95rem;
   text-align: center;
-  padding: 0.25rem 0.5rem;
+  padding: 0.2rem 0.5rem;
   cursor: pointer;
   transition: background-size 0.32s ease;
 }
@@ -1011,12 +1011,12 @@ canvas {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
-  gap: 1.125rem;
+  gap: 0.75rem;
 }
 
 .bestiario-page .species-card {
-  flex: 0 0 calc((100% - 2.25rem) / 3);
-  width: calc((100% - 2.25rem) / 3);
+  flex: 0 0 calc((100% - 1.5rem) / 3);
+  width: calc((100% - 1.5rem) / 3);
   min-width: 0;
   box-sizing: border-box;
   border: 1px solid #121212;
@@ -1039,7 +1039,7 @@ canvas {
 
 .bestiario-page .species-image-wrap {
   position: relative;
-  height: 9.375rem;
+  height: 7rem;
   overflow: hidden;
   background: #111;
 }
@@ -1076,7 +1076,7 @@ canvas {
 }
 
 .bestiario-page .species-content {
-  padding: 0.625rem 0.75rem 0.75rem;
+  padding: 0.5rem 0.65rem 0.6rem;
   background: transparent;
 }
 
@@ -1084,43 +1084,44 @@ canvas {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .bestiario-page .species-title-row h3 {
   margin: 0;
   color: #f5f5f5;
-  font-size: 1.125rem;
+  font-size: 0.98rem;
 }
 
 .bestiario-page .species-title-row span {
   color: #d8d8d8;
-  font-size: 0.875rem;
+  font-size: 0.78rem;
 }
 
 .bestiario-page .species-content p {
-  margin: 0.25rem 0 0;
+  margin: 0.15rem 0 0;
   color: #8d8d8d;
   font-style: italic;
+  font-size: 0.8rem;
 }
 
 .bestiario-page .pagination-bar {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  margin-top: 1.125rem;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
   flex-wrap: wrap;
 }
 
 .bestiario-page .pagination-button {
-  min-width: 6.875rem;
-  height: 2.625rem;
+  min-width: 6rem;
+  height: 2.25rem;
   border: 0;
   background: #1EFEAA;
   color: #050505;
   font-family: 'ChakraPetchCustom', 'Exo 2', sans-serif;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 700;
   text-transform: uppercase;
   cursor: pointer;
@@ -1145,8 +1146,8 @@ canvas {
 
 .bestiario-page .pagination-info {
   color: #f5f5f5;
-  font-size: 1rem;
-  min-width: 6.875rem;
+  font-size: 0.9rem;
+  min-width: 6rem;
   text-align: center;
 }
 
