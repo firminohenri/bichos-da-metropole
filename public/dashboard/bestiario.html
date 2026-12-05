@@ -247,11 +247,61 @@
         }
 
         function obterImagemEspecie(especie) {
-            if (especie.imagemPath != undefined && especie.imagemPath != null && especie.imagemPath.trim() !== '') {
-                return encodeURI(especie.imagemPath);
+            let imagemBestiario = obterImagemBestiario(especie.nomePopular);
+
+            if (imagemBestiario != null) {
+                return imagemBestiario;
             }
 
             return obterImagemPadrao(especie.nomePopular);
+        }
+
+        function obterImagemBestiario(nomePopular) {
+            var imagens = {
+                'Bem-te-vi': '/assets/assets-bestiario/bem-te-vi.jpg',
+                'Capivara': '/assets/assets-bestiario/capivara.jpg',
+                'Sabiá-laranjeira': '/assets/assets-bestiario/sabia-laranjeira.jpg',
+                'Tucano-bico-verde': '/assets/assets-bestiario/tucano-bico-verde.jpg',
+                'Gambá-de-orelha-branca': '/assets/assets-bestiario/gamba-de-orelha-branca.jpg',
+                'Sagui-de-tufo-preto': '/assets/assets-bestiario/sagui-de-tufo-preto.jpg',
+                'Pardal': '/assets/assets-bestiario/pardal.jpg',
+                'Pomba-doméstica': '/assets/assets-bestiario/pomba-domestica.jpg',
+                'Rolinha-roxa': '/assets/assets-bestiario/rolinha-roxa.jpg',
+                'Corruíra': '/assets/assets-bestiario/corruira.jpg',
+                'Quero-quero': '/assets/assets-bestiario/quero-quero.jpg',
+                'Chupim': '/assets/assets-bestiario/chupim.jpg',
+                'Tico-tico': '/assets/assets-bestiario/tico-tico.jpg',
+                'João-de-barro': '/assets/assets-bestiario/joao-de-barro.jpg',
+                'Sanhaço-cinzento': '/assets/assets-bestiario/sanhaco-cinzento.jpg',
+                'Bico-de-lacre': '/assets/assets-bestiario/bico-de-lacre.jpg',
+                'Maritaca': '/assets/assets-bestiario/maritaca.jpg',
+                'Periquito-rico': '/assets/assets-bestiario/periquito-rico.jpg',
+                'Gavião-carijó': '/assets/assets-bestiario/gaviao-carijo.jpg',
+                'Urubu-de-cabeça-preta': '/assets/assets-bestiario/urubu-de-cabeca-preta.jpg',
+                'Caxinguelê': '/assets/assets-bestiario/caxinguele.jpg',
+                'Ouriço-cacheiro': '/assets/assets-bestiario/ourico-cacheiro.jpg',
+                'Quati': '/assets/assets-bestiario/quati.jpg',
+                'Ratão-do-banhado': '/assets/assets-bestiario/ratao-do-banhado.jpg',
+                'Morcego-frugívoro-grande': '/assets/assets-bestiario/morcego-frugivoro-grande.jpg',
+                'Lagartixa-de-parede': '/assets/assets-bestiario/lagartixa-de-parede.jpg',
+                'Teiú': '/assets/assets-bestiario/teiu.jpg',
+                'Cágado-de-barbicha': '/assets/assets-bestiario/cagado-de-barbicha.jpg',
+                'Calango-de-grama': '/assets/assets-bestiario/calango-de-grama.jpg',
+                'Falsa-coral': '/assets/assets-bestiario/falsa-coral.jpg',
+                'Jararaca': '/assets/assets-bestiario/jararaca.jpg',
+                'Sapo-cururu': '/assets/assets-bestiario/sapo-cururu.jpg',
+                'Perereca-verde': '/assets/assets-bestiario/perereca-verde.jpg',
+                'Perereca-de-banheiro': '/assets/assets-bestiario/perereca-de-banheiro.jpg',
+                'Rã-manteiga': '/assets/assets-bestiario/ra-manteiga.jpg',
+                'Borboleta-do-manacá': '/assets/assets-bestiario/borboleta-do-manaca.jpg',
+                'Borboleta-monarca': '/assets/assets-bestiario/borboleta-monarca.jpg',
+                'Borboleta-júlia': '/assets/assets-bestiario/borboleta-julia.jpg',
+                'Libélula-tigre': '/assets/assets-bestiario/libelula-tigre.jpg',
+                'Saúva-limão': '/assets/assets-bestiario/sauva-limao.jpg',
+                'Jataí': '/assets/assets-bestiario/jatai.jpg'
+            };
+
+            return imagens[nomePopular] || null;
         }
 
         function obterImagemPadrao(nomePopular) {

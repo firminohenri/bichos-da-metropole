@@ -48,10 +48,10 @@ INSERT IGNORE INTO grupo (nome) VALUES
 ('Anfíbio'),
 ('Inseto');
 
-INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Bem-te-vi', 'Pitangus sulphuratus', 'Ave urbana comum observada em praças e ruas arborizadas.', '/assets/assets-home/bentevi.png', 1);
-INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Capivara', 'Hydrochoerus hydrochaeris', 'Mamífero frequente em parques e áreas alagadas.', '/assets/assets-bestiario/capybara_PNG8 1.png', 2);
-INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Sabiá-laranjeira', 'Turdus rufiventris', 'Ave muito comum em áreas urbanas arborizadas.', '/assets/assets-bestiario/sabia-laranjeira.png', 1);
-INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Tucano-bico-verde', 'Ramphastos dicolorus', 'Ave de porte médio associada a fragmentos de mata e parques.', '/assets/assets-bestiario/tucano.png', 1);
+INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Bem-te-vi', 'Pitangus sulphuratus', 'Ave urbana comum observada em praças e ruas arborizadas.', '/assets/assets-bestiario/bem-te-vi.jpg', 1);
+INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Capivara', 'Hydrochoerus hydrochaeris', 'Mamífero frequente em parques e áreas alagadas.', '/assets/assets-bestiario/capivara.jpg', 2);
+INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Sabiá-laranjeira', 'Turdus rufiventris', 'Ave muito comum em áreas urbanas arborizadas.', '/assets/assets-bestiario/sabia-laranjeira.jpg', 1);
+INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Tucano-bico-verde', 'Ramphastos dicolorus', 'Ave de porte médio associada a fragmentos de mata e parques.', '/assets/assets-bestiario/tucano-bico-verde.jpg', 1);
 INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Pardal', 'Passer domesticus', 'Ave doméstica muito comum no centro urbano.', NULL, 1);
 INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Pomba-doméstica', 'Columba livia', 'Ave urbana presente em praças, fachadas e calçadas.', NULL, 1);
 INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Rolinha-roxa', 'Columbina talpacoti', 'Pequena ave comum em quintais e jardins.', NULL, 1);
@@ -66,8 +66,8 @@ INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_pat
 INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Periquito-rico', 'Brotogeris tirica', 'Pequeno psitacídeo muito comum na capital paulista.', NULL, 1);
 INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Gavião-carijó', 'Rupornis magnirostris', 'Ave de rapina comum em áreas urbanas e bordas de mata.', NULL, 1);
 INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Urubu-de-cabeça-preta', 'Coragyps atratus', 'Ave necrófaga abundante em grandes cidades.', NULL, 1);
-INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Gambá-de-orelha-branca', 'Didelphis albiventris', 'Mamífero noturno que pode surgir em áreas urbanas e parques.', '/assets/assets-bestiario/gamba.png', 2);
-INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Sagui-de-tufo-preto', 'Callithrix penicillata', 'Pequeno primata frequente em áreas verdes e fragmentos de mata.', '/assets/assets-bestiario/sagui (1).png', 2);
+INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Gambá-de-orelha-branca', 'Didelphis albiventris', 'Mamífero noturno que pode surgir em áreas urbanas e parques.', '/assets/assets-bestiario/gamba-de-orelha-branca.jpg', 2);
+INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Sagui-de-tufo-preto', 'Callithrix penicillata', 'Pequeno primata frequente em áreas verdes e fragmentos de mata.', '/assets/assets-bestiario/sagui-de-tufo-preto.jpg', 2);
 INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Caxinguelê', 'Sciurus aestuans', 'Esquilo nativo associado a áreas arborizadas.', NULL, 2);
 INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Ouriço-cacheiro', 'Coendou prehensilis', 'Mamífero arborícola noturno observado em parques.', NULL, 2);
 INSERT IGNORE INTO especie (nome_popular, nome_cientifico, descricao, imagem_path, fk_grupo) VALUES ('Quati', 'Nasua nasua', 'Mamífero de hábitos diurnos em áreas de mata e parques.', NULL, 2);
